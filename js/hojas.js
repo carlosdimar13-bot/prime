@@ -54,6 +54,7 @@ cfg:()=>{const c=C();return{t:'Ajustes',b:`
 <div style="display:grid;gap:8px"><h3>Comidas para dos</h3><p class="mut">Lo normal de cada día. En el menú puedes cambiar una comida suelta.</p>${SORD.map(k=>`<div style="display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:10px"><b>${SLOT[k]}</b>${segs('two-'+k,[[0,'Solo yo'],[1,'Los dos']],c.two[k]?1:0)}</div>`).join('')}</div>
 <div style="display:grid;gap:8px"><h3>Ración de la otra persona</h3>${segs('other',[[.7,'Más pequeña'],[1,'Como la tuya'],[1.25,'Más grande']],c.other)}</div>
 <div style="display:grid;gap:8px"><h3>Compras por semana</h3>${segs('shops',[[1,'Una grande'],[2,'Dos más ligeras']],c.shops)}<p class="mut">Con la nevera pequeña, dos compras evitan que se te quede sin sitio.</p>${segs('freezer',[[1,'Tengo congelador'],[0,'No tengo']],c.freezer)}</div>
+${version.hoja()}
 ${nube.hoja()}
 <div style="display:grid;gap:8px"><h3>Copia de seguridad</h3><p class="mut">Para guardar tus datos aparte o pasarlos a otro móvil. Las fotos no van incluidas.</p><div class="lks"><button class="lk" data-a="bkp">Copiar mis datos</button></div><label>Pegar una copia<textarea id="bkt" rows="2" autocomplete="off" placeholder="Pega aquí lo que copiaste"></textarea></label><button class="btn b g" data-a="rst">Restaurar</button></div>
 <p class="mut">${store.mode==='db'?`PRIME. ${store.estado} en tu cuenta, y solo lo ves tú.`:nube.k?'PRIME. Guardado en este móvil y en tu GitHub privado.':'Guardado solo en este móvil. Haz una copia de vez en cuando.'}</p>`}}
